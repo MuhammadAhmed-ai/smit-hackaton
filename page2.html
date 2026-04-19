@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HelpHub AI - Create Request</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f7f5f1;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Nav */
+    .top-nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f7f5f1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #1a5e5a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-link {
+      padding: 8px 18px;
+      font-size: 14px;
+      color: #6b7280;
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-radius: 100px;
+      font-family: inherit;
+      font-weight: 500;
+    }
+
+    .nav-link.active {
+      background: #e8f5f3;
+      color: #1a5e5a;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px 48px 40px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: #2a3a38;
+      border-radius: 24px;
+      padding: 56px 56px;
+      margin-bottom: 24px;
+    }
+
+    .hero .label {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      color: #9ca3af;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      color: #ffffff;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: #d1d5db;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 650px;
+    }
+
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+
+    /* Cards */
+    .card {
+      background: #fcfbf9;
+      border-radius: 24px;
+      padding: 44px 40px;
+    }
+
+    /* Left Form Card */
+    .input-group {
+      margin-bottom: 24px;
+    }
+
+    .input-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #ffffff;
+      color: #111827;
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 120px;
+      line-height: 1.5;
+    }
+
+    .textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    .input::placeholder {
+      color: #9ca3af;
+    }
+
+    .select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      cursor: pointer;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn-outline {
+      padding: 12px 24px;
+      border: 1px solid #e5e7eb;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      background: #ffffff;
+      color: #374151;
+    }
+
+    .btn-primary {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      background: linear-gradient(90deg, #0d9488 0%, #1a5e5a 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(26, 94, 90, 0.25);
+    }
+
+    /* Right AI Assistant Card */
+    .ai-card .card-label {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      color: #1a5e5a;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .ai-card .card-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 36px;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .ai-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 14px;
+      gap: 20px;
+    }
+
+    .ai-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .ai-label {
+      color: #6b7280;
+      flex-shrink: 0;
+    }
+
+    .ai-value {
+      color: #111827;
+      font-weight: 600;
+      text-align: right;
+      max-width: 200px;
+    }
+
+    .ai-value.light {
+      font-weight: 500;
+      color: #374151;
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero {
+        padding: 44px 36px;
+      }
+      
+      .hero h1 {
+        font-size: 42px;
+      }
+      
+      .card {
+        padding: 36px 32px;
+      }
+      
+      .container {
+        padding: 0 24px 40px 24px;
+      }
+      
+      .top-nav {
+        padding: 20px 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 32px;
+      }
+      
+      .ai-card .card-title {
+        font-size: 30px;
+      }
+      
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+      
+      .nav-links {
+        gap: 4px;
+      }
+      
+      .nav-link {
+        padding: 6px 14px;
+        font-size: 13px;
+      }
+      
+      .btn-row {
+        flex-direction: column;
+      }
+      
+      .btn-outline, .btn-primary {
+        width: 100%;
+      }
+      
+      .ai-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      
+      .ai-value {
+        text-align: left;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <div class="top-nav">
+    <div class="brand">
+      <div class="logo">H</div>
+      <span class="brand-name">HelpHub AI</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link">Dashboard</button>
+      <button class="nav-link">Explore</button>
+      <button class="nav-link active">Create Request</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+      <p class="label">CREATE REQUEST</p>
+      <h1>Turn a rough problem into a clear help request.</h1>
+      <p>Use built-in AI suggestions for category, urgency, tags, and a stronger description rewrite.</p>
+    </div>
+
+    <!-- Two Column Grid -->
+    <div class="grid">
+      <!-- Left Card: Form -->
+      <div class="card">
+        <div class="input-group">
+          <label class="input-label">Title</label>
+          <input class="input" type="text" value="Need review on my JavaScript quiz app before submission">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Description</label>
+          <textarea class="textarea" placeholder="Explain the challenge, your current progress, deadline, and what kind of help would be useful."></textarea>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label">Tags</label>
+            <input class="input" type="text" value="JavaScript, Debugging, Review">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Category</label>
+            <select class="select">
+              <option>Web Development</option>
+              <option>Design</option>
+              <option>Career</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Urgency</label>
+          <select class="select">
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-outline">Apply AI suggestions</button>
+          <button class="btn-primary">Publish request</button>
+        </div>
+      </div>
+
+      <!-- Right Card: AI Assistant -->
+      <div class="card ai-card">
+        <p class="card-label">AI ASSISTANT</p>
+        <h2 class="card-title">Smart request guidance</h2>
+        
+        <div class="ai-row">
+          <span class="ai-label">Suggested category</span>
+          <span class="ai-value">Community</span>
+        </div>
+        
+        <div class="ai-row">
+          <span class="ai-label">Detected urgency</span>
+          <span class="ai-value">Low</span>
+        </div>
+        
+        <div class="ai-row">
+          <span class="ai-label">Suggested tags</span>
+          <span class="ai-value light">Add more detail for smarter tags</span>
+        </div>
+        
+        <div class="ai-row">
+          <span class="ai-label">Rewrite<br>suggestion</span>
+          <span class="ai-value">Start describing the challenge to generate a stronger version.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

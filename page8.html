@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request Detail</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #efe7dc;
+  padding: 50px 20px;
+}
+
+/* TOP LABEL */
+.hh-top-label {
+  max-width: 1100px;
+  margin: auto;
+  margin-bottom: 10px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #6b7280;
+}
+
+/* HEADER */
+.hh-header {
+  max-width: 1100px;
+  margin: auto;
+  background: linear-gradient(135deg, #1f2e2f, #0c1a1b);
+  padding: 50px;
+  border-radius: 24px;
+  color: white;
+}
+
+.hh-tags {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.hh-tag {
+  background: rgba(255,255,255,0.08);
+  color: #6ee7d2;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.hh-title {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.hh-desc {
+  color: #cbd5d6;
+}
+
+/* BLUR BAR */
+.hh-blur-wrapper {
+  max-width: 1100px;
+  margin: auto;
+  position: relative;
+}
+
+.hh-blur-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50px;
+  backdrop-filter: blur(14px);
+  background: rgba(255,255,255,0.5);
+  border-radius: 16px;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.hh-blur-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hh-logo {
+  width: 36px;
+  height: 36px;
+  background: #1dbf9f;
+  color: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* MENU */
+.hh-menu {
+  display: flex;
+  gap: 25px;
+  font-size: 14px;
+  color: #374151;
+}
+
+/* GRID */
+.hh-container {
+  max-width: 1100px;
+  margin: 130px auto 0;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+}
+
+/* CARD */
+.hh-card {
+  background: #f7f4ef;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+
+.hh-card-title {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 15px;
+}
+
+.hh-text {
+  margin-bottom: 15px;
+  color: #4b5563;
+}
+
+/* CHIPS */
+.hh-chips {
+  display: flex;
+  gap: 10px;
+}
+
+.hh-chip {
+  background: #e5e7eb;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+/* BUTTONS */
+.hh-actions {
+  display: flex;
+  gap: 15px;
+}
+
+.hh-btn {
+  padding: 12px 20px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+}
+
+.hh-btn-primary {
+  background: #1dbf9f;
+  color: white;
+}
+
+.hh-btn-secondary {
+  background: #e5e7eb;
+}
+
+/* HELPERS */
+.hh-helper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 15px;
+  border-radius: 16px;
+  margin-bottom: 15px;
+}
+
+.hh-profile {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.hh-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #f59e0b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+}
+
+.hh-orange {
+  background: #ff7a59;
+}
+
+.hh-trust {
+  background: #e6f4f1;
+  color: #1dbf9f;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="hh-top-label"></div>
+
+<div class="hh-header">
+    <div class="hh-tags">
+        <div class="hh-tag">Career</div>
+        <div class="hh-tag">Low</div>
+        <div class="hh-tag">Solved</div>
+    </div>
+
+    <h1 class="hh-title">Need mock interview support for internship applications</h1>
+    <p class="hh-desc">
+        Applying to frontend internships and need someone to practice behavioral and technical interview questions with me.
+    </p>
+</div>
+
+<!-- BLUR NAV -->
+<div class="hh-blur-wrapper">
+    <div class="hh-blur-bar">
+        <div class="hh-blur-left">
+            <div class="hh-logo">H</div>
+            <strong>HelpHub AI</strong>
+        </div>
+
+        <div class="hh-menu">
+            <span>Dashboard</span>
+            <span>Explore</span>
+            <span>Messages</span>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="hh-container">
+
+    <!-- LEFT -->
+    <div>
+
+        <div class="hh-card">
+            <h3 class="hh-card-title">AI SUMMARY</h3>
+            <p class="hh-text">
+                HelpHub AI suggests practicing behavioral and technical questions for frontend interviews.
+            </p>
+
+            <div class="hh-chips">
+                <div class="hh-chip">Interview Prep</div>
+                <div class="hh-chip">Career</div>
+                <div class="hh-chip">Frontend</div>
+            </div>
+        </div>
+
+        <div class="hh-card">
+            <h3 class="hh-card-title">ACTIONS</h3>
+
+            <div class="hh-actions">
+                <button class="hh-btn hh-btn-primary">I can help</button>
+                <button class="hh-btn hh-btn-secondary">Mark as solved</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="hh-card">
+        <h3 class="hh-card-title">HELPERS</h3>
+
+        <div class="hh-helper">
+            <div class="hh-profile">
+                <div class="hh-avatar">AK</div>
+                <div>
+                    <h4>Ayesha Khan</h4>
+                    <p>Figma, UI/UX, HTML/CSS</p>
+                </div>
+            </div>
+            <div class="hh-trust">100%</div>
+        </div>
+
+        <div class="hh-helper">
+            <div class="hh-profile">
+                <div class="hh-avatar hh-orange">HA</div>
+                <div>
+                    <h4>Hassan Ali</h4>
+                    <p>JavaScript, React, Git/GitHub</p>
+                </div>
+            </div>
+            <div class="hh-trust">88%</div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

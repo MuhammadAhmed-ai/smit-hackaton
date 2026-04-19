@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed UI</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 30px;
+        }
+
+        /* HERO */
+        .hero-section {
+            background: linear-gradient(135deg, #1e2a2f, #2c3e3f);
+            color: white;
+            padding: 30px;
+            border-radius: 25px;
+            margin-bottom: 25px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* LAYOUT */
+        .layout {
+            display: flex;
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+            align-items: stretch;
+        }
+
+        /* LEFT */
+        .filter-panel {
+            flex: 0.4;
+            background: #f3efe7;
+            padding: 25px;
+            border-radius: 18px;
+            min-height: 520px;
+        }
+
+        .filter-panel h2 {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .filter-box {
+            background: white;
+            padding: 16px;
+            border-radius: 10px;
+            margin: 14px 0;
+            color: #888;
+            font-size: 13px;
+            height: 120px;
+        }
+
+        /* RIGHT */
+        .card-list {
+            flex: 0.6;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* CARD */
+        .card-item {
+            background: #f7f4ee;
+            padding: 18px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* TEXT */
+        .card-info {
+            max-width: 70%;
+        }
+
+        .card-title {
+            font-weight: bold;
+            margin: 6px 0;
+            font-size: 15px;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .card-meta {
+            font-size: 12px;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        /* TAGS */
+        .tag-group {
+            margin-bottom: 6px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-right: 5px;
+            background: #e8e1e1;
+        }
+
+        .tag-green {
+            color: #14e121;
+        }
+
+        .tag-red {
+            color: #ff1f1f;
+        }
+
+        .tag-gray {
+            color: #0fb500;
+        }
+
+        /* BUTTON */
+        .btn-action {
+            background: #eee;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .btn-action:hover {
+            background: #ddd;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:900px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .filter-panel,
+            .card-list {
+                flex: 1;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <div class="hero-section">
+        <small>EXPLORE / FEED</small>
+        <h1>Browse help requests with filterable <br>
+            community context.</h1>
+        <p>Filter by category, urgency, skills, and location to surface the best matches.</p>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="layout">
+
+        <!-- LEFT -->
+        <div class="filter-panel">
+            <small>FILTERS</small>
+            <h2>Refine the feed</h2>
+
+            <div class="filter-box">All categories</div>
+            <div class="filter-box">All urgency levels</div>
+            <div class="filter-box">React, Figma, Git/Github</div>
+            <div class="filter-box">Karachi, Lahore, Remote</div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="card-list">
+
+            <div class="card-item">
+                <div class="card-info">
+                    <div class="tag-group">
+                        <span class="tag tag-gray">Web Development</span>
+                        <span class="tag tag-red">High</span>
+                        <span class="tag tag-green">Solved</span>
+                    </div>
+                    <div class="card-title">Need help</div>
+                    <div class="card-desc">help needed</div>
+                    <div class="card-meta">Ayesha Khan • <br>Karachi • 1 helper interested</div>
+                </div>
+                <button class="btn-action">Open details</button>
+            </div>
+
+            <div class="card-item">
+                <div class="card-info">
+                    <div class="tag-group">
+                        <span class="tag tag-gray">Web Development</span>
+                        <span class="tag tag-red">High</span>
+                        <span class="tag tag-green">Solved</span>
+                    </div>
+                    <div class="card-title">Need help making my portfolio responsive before demo day</div>
+                    <div class="card-desc">My HTML/CSS portfolio breaks on tablets and I need layout guidance before
+                        tomorrow evening.</div>
+                    <div class="tag-group">
+                        <span class="tag tag-gray">HTML</span>
+                        <span class="tag tag-red">CSS</span>
+                        <span class="tag tag-green">Responsive</span>
+                    </div>
+                    <div class="card-meta">Sara Noor • Karachi • 1 helper interested</div>
+                </div>
+                <button class="btn-action">Open details</button>
+            </div>
+
+            <div class="card-item">
+                <div class="card-info">
+                    <div class="tag-group">
+                        <span class="tag tag-gray">Design</span>
+                        <span class="tag tag-gray">Medium</span>
+                        <span class="tag tag-gray">Open</span>
+                    </div>
+                    <div class="card-title">Looking for Figma feedback on a volunteer event poster</div>
+                    <div class="card-desc">I have a draft poster for a campus event and want better hierarchy and
+                        spacing.</div>
+                    <div class="tag-group">
+                        <span class="tag tag-gray">Figma</span>
+                        <span class="tag tag-red">Poster</span>
+                        <span class="tag tag-green">Design review</span>
+                    </div>
+                    <div class="card-meta">Ayesha Khan • Lahore • 1 helper interested</div>
+                </div>
+                <button class="btn-action">Open details</button>
+            </div>
+
+            <div class="card-item">
+                <div class="card-info">
+                    <div class="tag-group">
+                        <span class="tag tag-gray">Design</span>
+                        <span class="tag tag-gray">Medium</span>
+                        <span class="tag tag-gray">Open</span>
+                    </div>
+                    <div class="card-title">Need mock iinterview support for interview applications</div>
+                    <div class="card-desc">I have a draft poster for a campus event and want better hierarchy and
+                        spacing.</div>
+                    <div class="tag-group">
+                        <span class="tag tag-gray">Interview preparaion</span>
+                        <span class="tag tag-red">career</span>
+                        <span class="tag tag-green">Frontend</span>
+                    </div>
+                    <div class="card-meta">Ayesha Khan • Lahore • 1 helper interested</div>
+                </div>
+                <button class="btn-action">Open details</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

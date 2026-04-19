@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Center</title>
+
+<style>
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f5f3ef;
+  margin: 0;
+  padding: 20px;
+}
+
+/* CONTAINER */
+.ai-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* HEADER */
+.ai-header {
+  background: linear-gradient(to right, #1f2a2e, #2e3d40);
+  color: white;
+  padding: 40px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.ai-title {
+  font-size: 32px;
+  margin: 10px 0;
+}
+
+.ai-label {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.ai-subtext {
+  color: #cbd5d1;
+}
+
+/* NAV */
+.ai-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.ai-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-logo-circle {
+  width: 32px;
+  height: 32px;
+  background: green;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* MENU */
+.ai-menu {
+  display: flex;
+  gap: 15px;
+  color: #666;
+}
+
+.ai-menu .active {
+  background: #d1fae5;
+  padding: 5px 10px;
+  border-radius: 20px;
+  color: green;
+}
+
+/* CARDS */
+.ai-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+  width: 60%;
+}
+
+.ai-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+/* TEXT */
+.ai-small {
+  font-size: 12px;
+  color: #1ea625;
+}
+
+.ai-desc {
+  font-size: 14px;
+  color: #666;
+}
+
+/* REQUESTS */
+.ai-requests {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+}
+
+.ai-section-title {
+  margin: 10px 0;
+}
+
+.ai-request-card {
+  background: #f7f6f3;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+.title {
+  font-weight: 500;
+}
+
+.desc {
+  font-size: 13px;
+  color: #666;
+}
+
+.ai-extra {
+  font-size: 13px;
+  color: #666;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+.ai-tags {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ai-tag {
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+/* COLORS */
+.ai-green {
+  background: #d1fae5;
+  color: green;
+}
+
+.ai-red {
+  background: #fee2e2;
+  color: red;
+}
+
+.ai-blue {
+  background: #dbeafe;
+  color: blue;
+}
+
+.ai-yellow {
+  background: #fef9c3;
+  color: #b45309;
+}
+</style>
+
+</head>
+<body>
+
+<div class="ai-container">
+
+    <!-- HEADER -->
+    <div class="ai-header">
+        <p class="ai-label">AI CENTER</p>
+        <h1 class="ai-title">
+            See what the platform intelligence is noticing.
+        </h1>
+        <p class="ai-subtext">
+            AI-like insights summarize demand trends, helper readiness, urgency signals.
+        </p>
+    </div>
+
+    <!-- NAV -->
+    <div class="ai-nav">
+        <div class="ai-logo">
+            <div class="ai-logo-circle">H</div>
+            <span>HelpHub AI</span>
+        </div>
+
+        <div class="ai-menu">
+            <span>Dashboard</span>
+            <span>Create Request</span>
+            <span class="active">AI Center</span>
+        </div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="ai-stats">
+
+        <div class="ai-card">
+            <p class="ai-small">TREND PULSE</p>
+            <h3>Web Development</h3>
+            <p class="ai-extra">
+                Most requested category based on recent platform activity and user demand trends.
+            </p>
+            <p class="ai-desc">Most common support area.</p>
+        </div>
+
+        <div class="ai-card">
+            <p class="ai-small">URGENCY WATCH</p>
+            <h3>2</h3>
+            <p class="ai-extra">
+                High priority requests detected that need immediate attention from available mentors.
+            </p>
+            <p class="ai-desc">High priority requests detected.</p>
+        </div>
+
+        <div class="ai-card">
+            <p class="ai-small">MENTOR POOL</p>
+            <h3>2</h3>
+            <p class="ai-extra">
+                Active mentors with strong response history and verified contributions.
+            </p>
+            <p class="ai-desc">Active mentors available.</p>
+        </div>
+
+    </div>
+
+    <!-- REQUESTS -->
+    <div class="ai-requests">
+
+        <p class="ai-small">AI RECOMMENDATIONS</p>
+        <h2 class="ai-section-title">Requests needing attention</h2>
+
+        <div class="ai-request-card">
+            <p class="title">Need help</p>
+            <p class="desc">Web development issue with urgency Lorem ipsum...</p>
+            <div class="ai-tags">
+                <span class="ai-tag ai-green">Web Development</span>
+                <span class="ai-tag ai-red">High</span>
+            </div>
+        </div>
+
+        <div class="ai-request-card">
+            <p class="title">Portfolio responsive help</p>
+            <p class="desc">Design review request Lorem ipsum...</p>
+            <div class="ai-tags">
+                <span class="ai-tag ai-blue">Web Development</span>
+                <span class="ai-tag ai-yellow">Low</span>
+            </div>
+        </div>
+
+        <div class="ai-request-card">
+            <p class="title">Figma feedback</p>
+            <p class="desc">Career preparation help Lorem ipsum...</p>
+            <div class="ai-tags">
+                <span class="ai-tag ai-blue">Design</span>
+                <span class="ai-tag ai-yellow">Medium</span>
+            </div>
+        </div>
+
+        <div class="ai-request-card">
+            <p class="title">Mock interview support</p>
+            <p class="desc">Career preparation help Lorem ipsum...</p>
+            <div class="ai-tags">
+                <span class="ai-tag ai-blue">Career</span>
+                <span class="ai-tag ai-yellow">Low</span>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

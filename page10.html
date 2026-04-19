@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HelpHub AI - Leaderboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f7f5f1;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 40px 60px 40px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: #2a3a38;
+      border-radius: 24px;
+      padding: 56px 56px;
+      margin-bottom: 32px;
+    }
+
+    .hero .label {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      color: #9ca3af;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      color: #ffffff;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      max-width: 800px;
+    }
+
+    .hero p {
+      color: #d1d5db;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    /* Cards Grid - GAP HATA DIYA */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      position: relative;
+    }
+
+    /* Main Cards */
+    .card {
+      background: #fcfbf9;
+      padding: 44px 36px;
+    }
+
+    .card:first-child {
+      border-radius: 24px 0 0 24px;
+    }
+
+    .card:last-child {
+      border-radius: 0 24px 24px 0;
+    }
+
+    .card-label {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      color: #1a5e5a;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    /* Single Nav Bar - AB DONO CARDS KE BEECH ME CONTINUOUS */
+    .unified-nav {
+      position: absolute;
+      top: 104px;
+      left: 36px;
+      right: 36px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: 100px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      z-index: 10;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 8px;
+    }
+
+    .nav-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #1a5e5a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .nav-brand {
+      font-size: 15px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding-right: 8px;
+    }
+
+    .nav-btn {
+      padding: 8px 18px;
+      font-size: 14px;
+      color: #6b7280;
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-radius: 100px;
+      font-family: inherit;
+      font-weight: 500;
+    }
+
+    .nav-btn.active {
+      background: #e8f5f3;
+      color: #1a5e5a;
+    }
+
+    /* Content wrapper - nav ki jagah ke liye */
+    .card-content {
+      margin-top: 88px;
+    }
+
+    /* Progress Bar */
+    .card-progress {
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 100px;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    .card-progress-bar {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, #f59e0b 0%, #84cc16 35%, #14b8a6 65%, #0d9488 100%);
+    }
+
+    /* User Items */
+    .user-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .user-item {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .user-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .user-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .user-avatar.dark {
+      background: #374151;
+    }
+
+    .user-avatar.orange {
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+    }
+
+    .user-info h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .user-info p {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .user-stats {
+      text-align: right;
+    }
+
+    .user-stats .percent {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .user-stats .contrib {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    /* Badge Cards */
+    .badge-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .badge-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .badge-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .badge-card p {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 14px;
+    }
+
+    .badge-progress {
+      height: 6px;
+      background: #f3f4f6;
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .badge-progress-bar {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, #f59e0b 0%, #84cc16 30%, #14b8a6 70%, #0d9488 100%);
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .card:first-child,
+      .card:last-child {
+        border-radius: 24px;
+      }
+      
+      .unified-nav {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        margin: 0 0 28px 0;
+      }
+      
+      .card-content {
+        margin-top: 0;
+      }
+      
+      .hero {
+        padding: 44px 36px;
+      }
+      
+      .hero h1 {
+        font-size: 42px;
+      }
+      
+      .card {
+        padding: 36px 28px;
+      }
+      
+      .card-title {
+        font-size: 32px;
+      }
+      
+      .container {
+        padding: 32px 24px 48px 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 36px 28px;
+      }
+      
+      .hero h1 {
+        font-size: 32px;
+      }
+      
+      .card {
+        padding: 28px 24px;
+      }
+      
+      .card-title {
+        font-size: 28px;
+      }
+      
+      .nav-btn {
+        padding: 6px 14px;
+        font-size: 13px;
+      }
+      
+      .unified-nav {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      
+      .user-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .user-stats {
+        text-align: left;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+      <p class="label">LEADERBOARD</p>
+      <h1>Recognize the people who keep the community moving.</h1>
+      <p>Trust score, contribution count, and badges create visible momentum for reliable helpers.</p>
+    </div>
+
+    <!-- Two Column Grid -->
+    <div class="grid">
+      <!-- Single Nav Bar - DONO CARDS KE UPAR SPAN KAREGA -->
+      <div class="unified-nav">
+        <div class="nav-left">
+          <div class="nav-logo">H</div>
+          <span class="nav-brand">HelpHub AI</span>
+        </div>
+        <div class="nav-right">
+          <button class="nav-btn">Dashboard</button>
+          <button class="nav-btn">Explore</button>
+          <button class="nav-btn active">Leaderboard</button>
+        </div>
+      </div>
+
+      <!-- Left Card: Rankings -->
+      <div class="card">
+        <p class="card-label">TOP HELPERS</p>
+        <h2 class="card-title">Rankings</h2>
+        
+        <div class="card-content">
+          <div class="card-progress">
+            <div class="card-progress-bar" style="width: 100%;"></div>
+          </div>
+
+          <div class="user-list">
+            <div class="user-item">
+              <div class="user-row">
+                <div class="user-left">
+                  <div class="user-avatar dark">HA</div>
+                  <div class="user-info">
+                    <h3>#2 Hassan Ali</h3>
+                    <p>JavaScript, React, Git/GitHub</p>
+                  </div>
+                </div>
+                <div class="user-stats">
+                  <div class="percent">88%</div>
+                  <div class="contrib">24 contributions</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="user-item">
+              <div class="user-row">
+                <div class="user-left">
+                  <div class="user-avatar orange">SN</div>
+                  <div class="user-info">
+                    <h3>#3 Sara Noor</h3>
+                    <p>Python, Data Analysis</p>
+                  </div>
+                </div>
+                <div class="user-stats">
+                  <div class="percent">74%</div>
+                  <div class="contrib">11 contributions</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Card: Badge System -->
+      <div class="card">
+        <p class="card-label">BADGE SYSTEM</p>
+        <h2 class="card-title">Trust and achievement</h2>
+        
+        <div class="card-content">
+          <div class="card-progress">
+            <div class="card-progress-bar" style="width: 85%;"></div>
+          </div>
+
+          <div class="badge-list">
+            <div class="badge-card">
+              <h3>Hassan Ali</h3>
+              <p>Code Rescuer • Bug Hunter</p>
+              <div class="badge-progress">
+                <div class="badge-progress-bar" style="width: 88%;"></div>
+              </div>
+            </div>
+
+            <div class="badge-card">
+              <h3>Sara Noor</h3>
+              <p>Community Voice</p>
+              <div class="badge-progress">
+                <div class="badge-progress-bar" style="width: 70%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

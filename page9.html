@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    *{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+.navbar-container{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: white;
+    padding: 0px;
+}
+
+.menu a{
+    padding: 20px;
+    text-decoration: none;
+    color: black;
+}
+
+.btn1{
+    color: black;
+    border: 2px solid black;
+    border-radius: 20px;
+    padding: 10px 15px;
+}
+.btn2{
+    color:white;
+    border: 2px solid black;
+    border-radius: 20px;
+    padding: 10px 15px;
+    background-color: aqua;
+}
+
+.hero{
+    display:flex;
+    gap:50px;
+    padding:70px;
+}
+
+/* LEFT */
+.left{
+    flex:1;
+    background: #f7f3ee;   /* halka off-white */
+    padding:40px;
+    border-radius:30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.small{
+    font-size:12px;
+    letter-spacing:1px;
+    color:#2f7a6b;
+    margin-bottom:10px;
+}
+
+.left h1{
+    font-size:52px;
+    line-height:1.2;
+    margin-bottom:20px;
+}
+
+.desc{
+    color:#666;
+    margin-bottom:25px;
+}
+
+/* BUTTONS */
+.btn{
+    padding:12px 20px;
+    border-radius:25px;
+    border:none;
+    cursor:pointer;
+    margin-right:10px;
+}
+
+.green{
+    background:#1f8a70;
+    color:white;
+}
+
+.light{
+    background:#eaeaea;
+}
+
+/* STATS */
+.stats{
+    display:flex;
+    gap:20px;
+    margin-top:30px;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    width:150px;
+}
+
+.label{
+    font-size:10px;
+    color:#888;
+    margin-bottom:5px;
+}
+
+/* RIGHT */
+.right{
+    flex:0.8;
+    background:#0f3d3e;
+    color:white;
+    padding: 50px 30px;
+    /* height: 800px; */
+    border-radius:30px;
+}
+
+.tag{
+    font-size:12px;
+    margin-bottom:10px;
+    color:#9fd3c7;
+}
+
+.right h2{
+    font-size:32px;
+    margin-bottom:15px;
+}
+
+.right-desc{
+    font-size:14px;
+    margin-bottom:20px;
+    color:#ddd;
+}
+
+.card{
+    background:#f3f3f3;
+    color:black;
+    padding:18px;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+/* FLOW */
+.flow{
+    padding:60px 70px;
+}
+
+.small1{
+    margin-right: 50px;
+}
+
+.flow h2{
+    margin:10px 0 25px;
+    color: black;
+    font-size: 40px;
+    font-weight: 1200;
+}
+
+.flow-cards{
+    display:flex;
+    gap:20px;
+}
+
+.fbox{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    flex:1;
+}
+
+/* CARDS */
+.cards{
+    padding:60px 70px;
+}
+
+.cards h2{
+    margin:10px 0 25px;
+}
+.small{
+    margin-left: 50px;
+    margin-top: 50px;
+}
+
+.heading {
+  text-align: left;
+  margin-left: 50px;
+  margin-bottom: 30px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.container {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 0px;
+}
+
+.card {
+  background: #ffffff;
+  width: 320px;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: 0.3s;
+  animation: slideUp 0.6s ease forwards;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.tags {
+  margin-bottom: 12px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-right: 5px;
+  transition: 0.3s;
+}
+
+.tag:hover {
+  transform: scale(1.1);
+}
+
+.green { background: #84cb95; color: #155724; }
+.red { background: #f8d7da; color: #721c24; }
+.gray { background: #e2e3e5; color: #333; }
+
+.title {
+  font-weight: bold;
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.desc {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.meta {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 10px;
+}
+
+.skills {
+  margin-bottom: 10px;
+}
+
+.skill-btn {
+  display: inline-block;
+  background: #eef3f7;
+  padding: 6px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+  margin: 3px;
+  transition: 0.3s;
+}
+
+.skill-btn:hover {
+  background: #dbe7f0;
+  transform: scale(1.1);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: none;
+  background: #f0f0f0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #ddd;
+  transform: scale(1.05);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+</style>
+<body>
+    
+
+
+      <div class="navbar-container">
+        <div class="navlogo">
+            <img src="" alt="">
+            <h1>HelpHub Ai</h1>
+        </div>
+
+        <div class="menu">
+            <a href="#">Home</a>
+            <a href="#">Explore</a>
+            <a href="#">Leaderboard</a>
+            <a href="#">Ai Center</a>
+        </div>
+
+        <div class="btn">
+            <button class="btn1">Live Community Signals</button>
+            <button class="btn2">Join The Platform</button>
+        </div>
+    </div>
+
+
+    <section class="hero">
+
+        <div class="left">
+            <p class="small">SMIT GRAND CODING NIGHT 2026</p>
+
+            <h1>
+                Find help faster.<br>
+                Become help that matters.
+            </h1>
+
+            <p class="desc">
+                HelpHub AI is a community-powered support network for students,
+                mentors, creators, and builders. Ask for help, offer help, track impact.
+                and let AI surface smarter matches across the platform
+            </p>
+
+            <div class="buttons">
+                <button class="btn green">Open product demo</button>
+                <button class="btn light">Post a request</button>
+            </div>
+
+            <div class="stats">
+                <div class="box">
+                    <p class="label">MEMBERS</p>
+                    <h2>384+</h2>
+                    <p>Students, mentors and helpers</p>
+                </div>
+
+                <div class="box">
+                    <p class="label">REQUESTS</p>
+                    <h2>72+</h2>
+                    <p>Support threads shared</p>
+                </div>
+
+                <div class="box">
+                    <p class="label">SOLVED</p>
+                    <h2>69+</h2>
+                    <p>Problems solved fast</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="right">
+            <p class="tag">LIVE PRODUCT FEEL</p>
+
+            <h2>
+                More than a form.<br>
+                More like an ecosystem.
+            </h2>
+
+            <p class="right-desc">
+                A polished multi-page experience with AI summaries,
+                trust scores, and notifications. with Ai summeries trust scores contribution , signals
+                notifications , and leader board momentum built directly in HTML , CSS and java script
+                and local storage
+            </p>
+
+            <div class="card">
+                <h4>AI request intelligence</h4>
+                <p>Auto categorization, urgency detection and tags. Lorem ipsum dolor sit amet consectetur adipisicing
+                    elit. Obcaecati nemo eveniet excepturi suscipit distinctio eaque voluptas velit itaque, laborum in
+                    quas eum minus quam magni quos perferendis similique saepe error.</p>
+            </div>
+
+            <div class="card">
+                <h4>Community trust graph</h4>
+                <p>Badges, rankings and contribution history. Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                    Vero, mollitia blanditiis totam ea minus autem omnis non explicabo quaerat beatae. A nemo, libero
+                    consequatur magnam iusto officiis optio. Animi, molestiae.</p>
+            </div>
+
+            <div class="card">
+                <h4>100%</h4>
+                <p>Top trust score across network Lorem, ipsum dolor sit amet consectetur adipisicing elit. Saepe eum
+                    modi nostrum neque. Doloremque modi cumque id deleniti numquam hic voluptatum ex possimus, fugit
+                    sapiente assumenda culpa incidunt amet at.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- FLOW -->
+    <section class="flow">
+
+        <p class="small1">CORE FLOW</p>
+        <h2>From struggling alone to solving together</h2>
+        <!-- <button>Try on boarding AI</button> -->
+
+        <div class="flow-cards">
+
+            <div class="fbox">
+                <h4>Ask for help clearly</h4>
+                <p>Create structured requests with category and tags. Lorem ipsum dolor sit amet consectetur adipisicing
+                    elit. Deserunt tenetur velit doloribus minima eaque totam beatae, voluptates aut quae eius
+                    accusantium autem assumenda!</p>
+            </div>
+
+            <div class="fbox">
+                <h4>Discover the right people</h4>
+                <p>Use explore, lists and messaging system. Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    Consectetur, sequi.</p>
+            </div>
+
+            <div class="fbox">
+                <h4>Track real contribution</h4>
+                <p>Trust scores and rankings show impact. Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Nostrum cum quos placeat vel culpa veritatis reprehenderit provident. Eaque, maxime iusto!</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- REQUESTS -->
+    <section class="cards">
+
+        <p class="small">FEATURED REQUESTS</p>
+
+        <h1 class="heading">Community problems currently in motion</h1>
+
+        <div class="container">
+
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="tags">
+                    <span class="tag gray">Web Development</span>
+                    <span class="tag red">High</span>
+                    <span class="tag green">Solved</span>
+                </div>
+                <div class="title">Need help</div>
+                <div class="desc">Help needed for a small issue in my project.</div>
+
+                <div class="meta">Ayesha Khan • Karachi • 1 helper interested</div>
+
+                <div class="footer">
+                    <button class="btn">Open details</button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="tags">
+                    <span class="tag gray">Web Development</span>
+                    <span class="tag red">High</span>
+                    <span class="tag green">Solved</span>
+                </div>
+                <div class="title">Need help making my portfolio responsive</div>
+                <div class="desc">My HTML/CSS portfolio breaks on tablets and I need layout guidance before demo day.
+                </div>
+
+                <div class="skills">
+                    <span class="skill-btn">HTML/CSS</span>
+                    <span class="skill-btn">Responsive</span>
+                    <span class="skill-btn">Portfolio</span>
+                </div>
+
+                <div class="meta">Sara Noor • Karachi • 1 helper interested</div>
+
+                <div class="footer">
+                    <button class="btn">Open details</button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="tags">
+                    <span class="tag gray">Design</span>
+                    <span class="tag gray">Medium</span>
+                    <span class="tag gray">Open</span>
+                </div>
+                <div class="title">Looking for Figma feedback on a poster</div>
+                <div class="desc">I have a draft poster for a campus event and need help with spacing, hierarchy, and
+                    CTA.</div>
+
+                <div class="skills">
+                    <span class="skill-btn">Figma</span>
+                    <span class="skill-btn">Poster</span>
+                    <span class="skill-btn">Design Review</span>
+                </div>
+
+                <div class="meta">Ayesha Khan • Lahore • 1 helper interested</div>
+
+                <div class="footer">
+                    <button class="btn">Open details</button>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+</body>
+</html>

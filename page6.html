@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HelpHub AI - Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #f4f2ee 0%, #f7f5f1 100%);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Navigation */
+    .top-nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1a5e5a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+    }
+
+    .nav-link {
+      padding: 8px 16px;
+      font-size: 14px;
+      color: #6b7280;
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-radius: 100px;
+      font-family: inherit;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .nav-link:hover {
+      color: #111827;
+    }
+
+    .nav-link.active {
+      background: #e8f5f3;
+      color: #1a5e5a;
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px 48px 32px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* Left Dark Card */
+    .hero-card {
+      background: #1a1a1a;
+      border-radius: 24px;
+      padding: 48px 40px;
+    }
+
+    .hero-label {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      color: #9ca3af;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      color: #ffffff;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      color: #d1d5db;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .hero-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .hero-list li {
+      color: #d1d5db;
+      font-size: 14px;
+      line-height: 1.8;
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .hero-list li:before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #9ca3af;
+    }
+
+    /* Right Login Card */
+    .login-card {
+      background: #fcfbf9;
+      border-radius: 24px;
+      padding: 48px 40px;
+    }
+
+    .login-label {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      color: #1a5e5a;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .login-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 32px;
+      letter-spacing: -0.5px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .select, .input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #ffffff;
+      color: #111827;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      cursor: pointer;
+    }
+
+    .input {
+      background-image: none;
+      cursor: text;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      background: linear-gradient(90deg, #0d9488 0%, #1a5e5a 100%);
+      color: #ffffff;
+      margin-top: 12px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.9;
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero-card, .login-card {
+        padding: 36px 28px;
+      }
+      
+      .hero-title {
+        font-size: 30px;
+      }
+      
+      .login-title {
+        font-size: 28px;
+      }
+      
+      .top-nav {
+        padding: 20px 24px;
+      }
+      
+      .container {
+        padding: 0 24px 40px 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+      
+      .nav-links {
+        gap: 2px;
+      }
+      
+      .nav-link {
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <div class="top-nav">
+    <div class="brand">
+      <div class="logo">H</div>
+      <span class="brand-name">HelpHub AI</span>
+    </div>
+    <div class="nav-links">
+      <!-- <button class="nav-link active">Home</button>
+      <button class="nav-link">Explore</button>
+      <button class="nav-link">Leaderboard</button>
+      <button class="nav-link">Messages</button>
+      <button class="nav-link">Profile</button> -->
+      <button class="nav-link">Home</button>
+      <button class="nav-link">Explore</button>
+      <button class="nav-link">Leaderboard</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="grid">
+      <!-- Left Card -->
+      <div class="hero-card">
+        <p class="hero-label">COMMUNITY ACCESS</p>
+        <h1 class="hero-title">Enter the support network.</h1>
+        <p class="hero-desc">Choose a demo identity, set your role, and jump into a multi-page product flow designed for asking, offering, and tracking help with a premium interface.</p>
+        <ul class="hero-list">
+          <li>Role-based entry for Need Help, Can Help, or Both</li>
+          <li>Direct path into dashboard, requests, AI Center, and community feed</li>
+          <li>Persistent demo session powered by LocalStorage</li>
+        </ul>
+      </div>
+
+      <!-- Right Card -->
+      <div class="login-card">
+        <p class="login-label">LOGIN / SIGNUP</p>
+        <h2 class="login-title">Authenticate your community profile</h2>
+        
+        <div class="input-group">
+          <label class="input-label">Select demo user</label>
+          <select class="select">
+            <option>Ayesha Khan</option>
+            <option>Hassan Ali</option>
+            <option>Sara Noor</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Role selection</label>
+          <select class="select">
+            <option>Both</option>
+            <option>Need Help</option>
+            <option>Can Help</option>
+          </select>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label">Email</label>
+            <input class="input" type="email" value="community@helphub.ai">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Password</label>
+            <input class="input" type="password" value="••••••••">
+          </div>
+        </div>
+
+        <button class="btn-submit">Continue to dashboard</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
